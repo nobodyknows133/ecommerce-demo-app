@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecommerce Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            background: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            background: #f0f0f0;
+        }
+
+        .tab.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            min-height: 400px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .cart-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .cart-item-details {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .cart-total {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .order-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .order-id {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .order-total {
+            font-size: 18px;
+            font-weight: 600;
+            color: #28a745;
+        }
+
+        .discount-badge {
+            background: #ffc107;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .discount-code-list {
+            margin-top: 20px;
+        }
+
+        .discount-code-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: #667eea;
+            font-size: 18px;
+        }
+
+        .status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-available {
+            background: #28a745;
+            color: white;
+        }
+
+        .status-used {
+            background: #dc3545;
+            color: white;
+        }
+
+        .status-pending {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛒 Ecommerce Store</h1>
+            <p>Add items to cart, checkout, and manage discount codes</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showSection('shop')">Shop</button>
+            <button class="tab" onclick="showSection('cart')">Cart</button>
+            <button class="tab" onclick="showSection('orders')">Orders</button>
+            <button class="tab" onclick="showSection('admin')">Admin</button>
+        </div>
+
+        <div class="content">
+            <!-- Shop Section -->
+            <div id="shop" class="section active">
+                <h2>Add Items to Cart</h2>
+                <div id="shop-message" class="message"></div>
+                <form id="add-to-cart-form" class="two-column">
+                    <div class="form-group">
+                        <label>User ID</label>
+                        <input type="text" id="shop-user-id" value="user1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Item ID</label>
+                        <input type="text" id="item-id" value="item1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Item Name</label>
+                        <input type="text" id="item-name" value="Laptop" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Price</label>
+                        <input type="number" id="item-price" step="0.01" value="999.99" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" id="item-quantity" value="1" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn">Add to Cart</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Cart Section -->
+            <div id="cart" class="section">
+                <h2>Shopping Cart</h2>
+                <div id="cart-message" class="message"></div>
+                <div class="form-group">
+                    <label>User ID</label>
+                    <input type="text" id="cart-user-id" value="user1">
+                    <button class="btn" onclick="loadCart()" style="margin-top: 10px;">Load Cart</button>
+                </div>
+                <div id="cart-items"></div>
+                <div id="checkout-section" style="display: none;">
+                    <div id="discount-code-section" style="display: none;">
+                        <div class="form-group">
+                            <label>Available Discount Codes</label>
+                            <div id="available-codes-list" style="margin-bottom: 10px; padding: 10px; background: #f0f0f0; border-radius: 5px;"></div>
+                            <label>Enter Discount Code</label>
+                            <input type="text" id="discount-code" placeholder="Enter discount code">
+                        </div>
+                    </div>
+                    <button class="btn btn-success" onclick="checkout()">Checkout</button>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders" class="section">
+                <h2>Order History</h2>
+                <div id="orders-message" class="message"></div>
+                <button class="btn" onclick="loadOrders()">Load All Orders</button>
+                <div id="orders-list" style="margin-top: 20px;"></div>
+            </div>
+
+            <!-- Admin Section -->
+            <div id="admin" class="section">
+                <h2>Admin Dashboard</h2>
+                <div id="admin-message" class="message"></div>
+                <div style="margin-bottom: 20px;">
+                    <button class="btn" onclick="loadAdminStats()">Refresh Statistics</button>
+                    <button class="btn btn-secondary" onclick="generateDiscountCode()" style="margin-left: 10px;">Generate Discount Code</button>
+                </div>
+                <div id="admin-stats"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Update tab styles
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Load data for the section
+            if (sectionName === 'cart') {
+                loadCart();
+            } else if (sectionName === 'orders') {
+                loadOrders();
+            } else if (sectionName === 'admin') {
+                loadAdminStats();
+            }
+        }
+
+        function showMessage(elementId, message, type = 'success') {
+            const messageEl = document.getElementById(elementId);
+            messageEl.textContent = message;
+            messageEl.className = `message ${type} show`;
+            setTimeout(() => {
+                messageEl.classList.remove('show');
+            }, 5000);
+        }
+
+        // Add to cart
+        document.getElementById('add-to-cart-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const data = {
+                user_id: document.getElementById('shop-user-id').value,
+                item: {
+                    id: document.getElementById('item-id').value,
+                    name: document.getElementById('item-name').value,
+                    price: parseFloat(document.getElementById('item-price').value),
+                    quantity: parseInt(document.getElementById('item-quantity').value)
+                }
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/api/cart/add`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    showMessage('shop-message', 'Item added to cart successfully!', 'success');
+                    // Clear form
+                    document.getElementById('item-id').value = '';
+                    document.getElementById('item-name').value = '';
+                    document.getElementById('item-price').value = '';
+                    document.getElementById('item-quantity').value = '1';
+                } else {
+                    const error = await response.json();
+                    showMessage('shop-message', error.detail || 'Failed to add item', 'error');
+                }
+            } catch (error) {
+                showMessage('shop-message', 'Error: ' + error.message, 'error');
+            }
+        });
+
+        // Load cart
+        async function loadCart() {
+            const userId = document.getElementById('cart-user-id').value;
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/cart/${userId}`);
+                
+                if (response.ok) {
+                    const cart = await response.json();
+                    displayCart(cart);
+                } else if (response.status === 404) {
+                    document.getElementById('cart-items').innerHTML = '<p>Cart is empty</p>';
+                    document.getElementById('checkout-section').style.display = 'none';
+                } else {
+                    showMessage('cart-message', 'Failed to load cart', 'error');
+                }
+            } catch (error) {
+                showMessage('cart-message', 'Error: ' + error.message, 'error');
+            }
+        }
+
+        async function displayCart(cart) {
+            const cartItemsEl = document.getElementById('cart-items');
+            
+            if (!cart.items || cart.items.length === 0) {
+                cartItemsEl.innerHTML = '<p>Cart is empty</p>';
+                document.getElementById('checkout-section').style.display = 'none';
+                return;
+            }
+
+            let html = '';
+            let subtotal = 0;
+            
+            cart.items.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-details">
+                                $${item.price.toFixed(2)} × ${item.quantity} = $${itemTotal.toFixed(2)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `<div class="cart-total">Subtotal: $${subtotal.toFixed(2)}</div>`;
+            cartItemsEl.innerHTML = html;
+            document.getElementById('checkout-section').style.display = 'block';
+            
+            // Check for available discount codes
+            await checkAndDisplayDiscountCodes();
+        }
+        
+        async function checkAndDisplayDiscountCodes() {
+            try {
+                const response = await fetch(`${API_BASE}/api/discount-codes/available`);
+                if (response.ok) {
+                    const data = await response.json();
+                    const discountSection = document.getElementById('discount-code-section');
+                    const codesList = document.getElementById('available-codes-list');
+                    
+                    // Only show discount code section when should_show is true and there are available codes
+                    if (data.should_show && data.has_available && data.available_codes.length > 0) {
+                        // Show discount code section
+                        discountSection.style.display = 'block';
+                        
+                        // Display available codes
+                        codesList.innerHTML = `
+                            <strong>Available Codes:</strong> 
+                            ${data.available_codes.map(code => 
+                                `<span class="code" style="margin: 0 5px; padding: 5px 10px; background: #667eea; color: white; border-radius: 3px; cursor: pointer;" onclick="document.getElementById('discount-code').value='${code}'">${code}</span>`
+                            ).join('')}
+                        `;
+                    } else {
+                        // Hide discount code section
+                        discountSection.style.display = 'none';
+                        codesList.innerHTML = '';
+                    }
+                }
+            } catch (error) {
+                console.error('Error checking discount codes:', error);
+                // Hide discount section on error
+                document.getElementById('discount-code-section').style.display = 'none';
+            }
+        }
+
+        // Checkout
+        async function checkout() {
+            const userId = document.getElementById('cart-user-id').value;
+            const discountCode = document.getElementById('discount-code').value;
+            
+            const data = {
+                user_id: userId,
+                discount_code: discountCode || null
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/api/checkout`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    const order = await response.json();
+                    showMessage('cart-message', `Order placed successfully! Total: $${order.total.toFixed(2)}`, 'success');
+                    document.getElementById('discount-code').value = '';
+                    // Refresh discount codes after checkout (in case a new one was generated)
+                    await checkAndDisplayDiscountCodes();
+                    loadCart();
+                    // Switch to orders tab
+                    setTimeout(() => {
+                        showSection('orders');
+                        document.querySelectorAll('.tab')[2].classList.add('active');
+                    }, 2000);
+                } else {
+                    const error = await response.json();
+                    showMessage('cart-message', error.detail || 'Checkout failed', 'error');
+                }
+            } catch (error) {
+                showMessage('cart-message', 'Error: ' + error.message, 'error');
+            }
+        }
+
+        // Load orders
+        async function loadOrders() {
+            try {
+                const response = await fetch(`${API_BASE}/api/admin/orders`);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    displayOrders(data.orders);
+                } else {
+                    showMessage('orders-message', 'Failed to load orders', 'error');
+                }
+            } catch (error) {
+                showMessage('orders-message', 'Error: ' + error.message, 'error');
+            }
+        }
+
+        function displayOrders(orders) {
+            const ordersListEl = document.getElementById('orders-list');
+            
+            if (!orders || orders.length === 0) {
+                ordersListEl.innerHTML = '<p>No orders yet</p>';
+                return;
+            }
+
+            let html = '';
+            orders.forEach(order => {
+                const itemsList = order.items.map(item => 
+                    `${item.name} (${item.quantity}x $${item.price.toFixed(2)})`
+                ).join(', ');
+                
+                html += `
+                    <div class="order-item">
+                        <div class="order-header">
+                            <div>
+                                <span class="order-id">Order #${order.id.substring(0, 8)}</span>
+                                ${order.discount_code ? `<span class="discount-badge">Discount: ${order.discount_code}</span>` : ''}
+                            </div>
+                            <div class="order-total">$${order.total.toFixed(2)}</div>
+                        </div>
+                        <div style="color: #666; margin-bottom: 10px;">${itemsList}</div>
+                        <div style="font-size: 14px; color: #999;">
+                            Subtotal: $${order.subtotal.toFixed(2)}
+                            ${order.discount_amount > 0 ? ` | Discount: -$${order.discount_amount.toFixed(2)}` : ''}
+                            | Date: ${new Date(order.created_at).toLocaleString()}
+                        </div>
+                    </div>
+                `;
+            });
+
+            ordersListEl.innerHTML = html;
+        }
+
+        // Load admin stats
+        async function loadAdminStats() {
+            try {
+                const response = await fetch(`${API_BASE}/api/admin/stats`);
+                
+                if (response.ok) {
+                    const stats = await response.json();
+                    displayAdminStats(stats);
+                } else {
+                    showMessage('admin-message', 'Failed to load statistics', 'error');
+                }
+            } catch (error) {
+                showMessage('admin-message', 'Error: ' + error.message, 'error');
+            }
+        }
+
+        function displayAdminStats(stats) {
+            const statsEl = document.getElementById('admin-stats');
+            
+            let html = `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">${stats.total_items_purchased}</div>
+                        <div class="stat-label">Items Purchased</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">$${stats.total_purchase_amount.toFixed(2)}</div>
+                        <div class="stat-label">Total Revenue</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${stats.discount_codes.length}</div>
+                        <div class="stat-label">Discount Codes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">$${stats.total_discount_amount.toFixed(2)}</div>
+                        <div class="stat-label">Total Discounts</div>
+                    </div>
+                </div>
+            `;
+
+            if (stats.discount_codes.length > 0) {
+                html += '<div class="discount-code-list"><h3>Discount Codes</h3>';
+                stats.discount_codes.forEach(code => {
+                    const statusClass = `status-${code.status}`;
+                    html += `
+                        <div class="discount-code-item">
+                            <div>
+                                <span class="code">${code.code}</span>
+                                <span class="status ${statusClass}">${code.status}</span>
+                            </div>
+                            <div style="font-size: 12px; color: #666;">
+                                ${code.used_at ? `Used: ${new Date(code.used_at).toLocaleString()}` : `Created: ${new Date(code.created_at).toLocaleString()}`}
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            }
+
+            statsEl.innerHTML = html;
+        }
+
+        // Generate discount code
+        async function generateDiscountCode() {
+            try {
+                const response = await fetch(`${API_BASE}/api/admin/discount/generate`, {
+                    method: 'POST'
+                });
+
+                if (response.ok) {
+                    const code = await response.json();
+                    showMessage('admin-message', `Discount code generated: ${code.code}`, 'success');
+                    loadAdminStats();
+                } else {
+                    const error = await response.json();
+                    showMessage('admin-message', error.detail || 'Failed to generate code', 'error');
+                }
+            } catch (error) {
+                showMessage('admin-message', 'Error: ' + error.message, 'error');
+            }
+        }
+    </script>
+</body>
+</html>
+
